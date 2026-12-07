@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — radar-2</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Token Launch Radar</h1>
+  <p class="lede">Every pre-token protocol in the snapshot, ranked by the implied value its token would carry. The multiple is calibrated from live tokens, not guessed.</p>
+  <p class="facts" id="facts"></p>
+</header>
+<section class="controls">
+  <input id="search" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+  <div class="tabs" role="tablist">
+    <button id="tab-pre" class="active" role="tab">Pre-token board</button>
+    <button id="tab-live" role="tab">Live tokens</button>
+  </div>
+</section>
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+      <th data-sort="tvl_usd">TVL</th><th data-sort="change_7d">7d</th><th data-sort="multiple">Multiple</th>
+      <th data-sort="implied_value_usd">Implied value</th><th>Farm plan</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click a row for the valuation breakdown and the full farm plan.</p>
+</main>
+<section class="formula">
+  <h2>How the number is built</h2>
+  <p>implied = TVL × category multiple × growth × maturity × chains. The category multiple is the median live-token market-cap/TVL ratio in that category (clamped 0.05–2.0, global median 0.214 when a category has too few live tokens). Growth is the 7-day TVL change clamped to −60…+120%. Maturity rises with age to 1.0 at 3 years. Multi-chain reach adds up to 12%. Change any constant in the sandbox and the board re-ranks.</p>
+  <label>Category multiple <input id="sandbox-mult" type="number" step="0.01" value="1"></label>
+  <button id="sandbox-apply">Apply × to every multiple</button>
+  <span id="sandbox-note"></span>
+</section>
+<dialog id="detail"></dialog>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
