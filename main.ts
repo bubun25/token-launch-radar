@@ -1,7 +1,8 @@
-// Token radar entry (Node 22, standard library only).
+// Token radar entry (Node 22, standard library only). Model radar-2.
 //
 // Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>),
-// scores every pre-token protocol with the calibrated model in lib/model.ts,
+// scores every pre-token protocol with the calibrated model in lib/model.ts
+// (category multiples from live-token mcap/TVL medians, not a fixed constant),
 // writes the ranked board to /output/board.json and the dashboard data to
 // /output/data.js, copies this repository's dashboard/ and screenshots/ to
 // /output, and writes /output/dossier.json with the vendored make.fun library.
